@@ -1,13 +1,3 @@
----
-title: FocusPilot
-emoji: 🧭
-colorFrom: indigo
-colorTo: teal
-sdk: docker
-app_port: 8501
-pinned: false
----
-
 # 🧭 FocusPilot — Adaptive Executive Function Agent for ADHD
 
 FocusPilot is an **Agentic AI productivity & executive-function assistant** built for individuals with ADHD and anyone who struggles with task overwhelm, procrastination, time blindness, or disrupted plans.
@@ -23,36 +13,37 @@ Instead of giving users another static to-do list, FocusPilot runs a continuous 
 
 ---
 
-## Files in This Repository
+## Repository Structure
 
 - `app.py` — Complete Streamlit UI + Groq LLM multi-agent pipeline (with built-in deterministic fallback mode if no API key is provided).
-- `requirements.txt` — Lightweight Python dependencies (`streamlit`, `groq`).
-- `Dockerfile` — Container definition so Hugging Face Spaces launches `streamlit run app.py` on port `8501`.
-- `README.md` — Project documentation and Hugging Face Spaces Docker configuration.
+- `requirements.txt` — Python dependencies (`streamlit`, `groq`).
+- `.streamlit/config.toml` — Indigo/Slate light theme configuration for Streamlit.
+- `.gitignore` — Excludes `.streamlit/secrets.toml` and temporary files so API keys are never pushed to GitHub.
 
 ---
 
-## Quick Start (3 Ways to Run)
+## Free Deployment on Streamlit Community Cloud
 
-### 1. Deploy on Hugging Face Spaces (Live Working Link)
-1. Create a new Space on [Hugging Face Spaces](https://huggingface.co/new-space) and select **Docker** (Blank) as the SDK.
-2. Upload `app.py`, `requirements.txt`, `Dockerfile`, and `README.md`.
-3. Go to **Space Settings → Variables and secrets → New secret**:
-   - Name: `GROQ_API_KEY`
-   - Value: Your Groq API key from [console.groq.com](https://console.groq.com)
-4. Wait ~1 minute for the Space to build and open your live app link.
+1. Open [share.streamlit.io](https://share.streamlit.io/) and sign in with **GitHub**.
+2. Click **Create app** $\rightarrow$ **Deploy a public app from GitHub**.
+3. Select:
+   - **Repository:** `Muhammad-Abdullah-Bilal/FocusPilot`
+   - **Branch:** `main`
+   - **Main file path:** `app.py`
+4. Click **Advanced settings...** $\rightarrow$ **Secrets**, and paste:
+   ```toml
+   GROQ_API_KEY = "your_groq_api_key_here"
+   ```
+5. Click **Save** $\rightarrow$ **Deploy!**. Your public `*.streamlit.app` link will be live in ~1–2 minutes.
 
-### 2. Run Locally
+---
+
+## Run Locally
+
 ```bash
 pip install -r requirements.txt
-export GROQ_API_KEY="your_groq_api_key_here"   # Windows PowerShell: $env:GROQ_API_KEY="your_key"
+# Add GROQ_API_KEY = "your_key" to .streamlit/secrets.toml
 streamlit run app.py
-```
-
-### 3. Test in Google Colab
-```python
-!pip install -q streamlit groq
-# Paste app.py and requirements.txt into your Colab workspace, or run via localtunnel/ngrok
 ```
 
 ---
