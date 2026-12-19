@@ -3,9 +3,8 @@ title: FocusPilot
 emoji: 🧭
 colorFrom: indigo
 colorTo: teal
-sdk: streamlit
-sdk_version: 1.41.1
-app_file: app.py
+sdk: docker
+app_port: 8501
 pinned: false
 ---
 
@@ -28,15 +27,16 @@ Instead of giving users another static to-do list, FocusPilot runs a continuous 
 
 - `app.py` — Complete Streamlit UI + Groq LLM multi-agent pipeline (with built-in deterministic fallback mode if no API key is provided).
 - `requirements.txt` — Lightweight Python dependencies (`streamlit`, `groq`).
-- `README.md` — Project documentation and Hugging Face Spaces configuration.
+- `Dockerfile` — Container definition so Hugging Face Spaces launches `streamlit run app.py` on port `8501`.
+- `README.md` — Project documentation and Hugging Face Spaces Docker configuration.
 
 ---
 
 ## Quick Start (3 Ways to Run)
 
 ### 1. Deploy on Hugging Face Spaces (Live Working Link)
-1. Create a new Space on [Hugging Face Spaces](https://huggingface.co/new-space) and select **Streamlit** as the SDK.
-2. Upload `app.py`, `requirements.txt`, and `README.md`.
+1. Create a new Space on [Hugging Face Spaces](https://huggingface.co/new-space) and select **Docker** (Blank) as the SDK.
+2. Upload `app.py`, `requirements.txt`, `Dockerfile`, and `README.md`.
 3. Go to **Space Settings → Variables and secrets → New secret**:
    - Name: `GROQ_API_KEY`
    - Value: Your Groq API key from [console.groq.com](https://console.groq.com)
